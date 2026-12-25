@@ -6,10 +6,9 @@ import {
   RoyalHeaderCrest,
   RoyalPaperSheet,
   RoyalJharokhaArch,
-  RoyalDietaryBadge,
 } from "../../components/menu/RoyalMenuDecorations";
 import APP_CONSTANTS from "../../constants/app_constants";
-import { BEVERAGES_MENU, FOOD_MENU, LUNCH_MENU } from "../../constants/menu";
+import { BEVERAGES_MENU, FOOD_MENU } from "../../constants/menu";
 
 const formatSectionName = (sectionKey) => {
   return sectionKey
@@ -181,11 +180,6 @@ export default function MenuPage() {
     },
     {
       id: 1,
-      label: "Weekend Lunch",
-      icon: "",
-    },
-    {
-      id: 2,
       label: "Beverages & Bar",
       icon: "",
     },
@@ -352,106 +346,10 @@ export default function MenuPage() {
                 </section>
               )}
 
-              {/* Tab 1: Weekend Lunch Menu Section */}
+              {/* Tab 1: Beverages & Bar Section */}
               {activeTab === 1 && (
                 <section
                   id="tabpanel-1"
-                  role="tabpanel"
-                  aria-labelledby="lunch-tab"
-                  itemScope
-                  itemType="https://schema.org/MenuSection"
-                  className="space-y-10 pt-2"
-                >
-                  <h2 className="sr-only" itemProp="name">
-                    Lunch Specials Menu
-                  </h2>
-                  <p className="sr-only" itemProp="description">
-                    Special lunch menu available Saturday and Sunday, 11:00 AM – 2:30 PM
-                  </p>
-
-                  {Object.entries(LUNCH_MENU).map(
-                    ([sectionKey, section], _sectionIndex) => (
-                      <article key={sectionKey} className="scroll-mt-24">
-                        <div className="bg-[#FFFDF9] rounded-2xl border-2 border-[#D4AF37]/40 overflow-hidden relative">
-                          <RoyalJharokhaArch
-                            title={section.title}
-                            subtitle={section.subtitle}
-                          />
-
-                          <div
-                            className="divide-y divide-[#D4AF37]/20 p-2 sm:p-6"
-                            style={{
-                              backgroundImage: `
-                                radial-gradient(circle at 50% 50%, rgba(255, 253, 248, 1) 0%, rgba(250, 246, 237, 0.95) 100%),
-                                url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C5A059' fill-opacity='0.02' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E")
-                              `,
-                            }}
-                          >
-                            {section.items.map((item, itemIndex) => (
-                              <div
-                                key={itemIndex}
-                                className="p-4 sm:p-5 hover:bg-[#FAF2DE]/50 rounded-xl transition-all duration-200 group"
-                                itemScope
-                                itemType="https://schema.org/MenuItem"
-                              >
-                                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
-                                  <div className="flex items-center flex-wrap gap-2 flex-shrink-0">
-                                    <h4
-                                      className="text-lg sm:text-xl font-serif font-bold text-[#2A1810] group-hover:text-primary-600 transition-colors tracking-wide"
-                                      itemProp="name"
-                                    >
-                                      {item.name}
-                                    </h4>
-                                    <RoyalDietaryBadge type={item.type} />
-                                  </div>
-
-                                  {/* Dotted Leader Line */}
-                                  <div
-                                    className="hidden sm:block flex-1 mx-3 border-b-2 border-dotted border-[#C5A059]/40 self-baseline"
-                                    aria-hidden="true"
-                                  />
-
-                                  {/* Price */}
-                                  <div
-                                    className="text-left sm:text-right flex-shrink-0 mt-1 sm:mt-0"
-                                    itemProp="offers"
-                                    itemScope
-                                    itemType="https://schema.org/Offer"
-                                  >
-                                    <span
-                                      className="inline-block text-lg sm:text-xl font-serif font-bold text-[#990022] tracking-wide"
-                                      itemProp="price"
-                                    >
-                                      {item.price}
-                                    </span>
-                                    <meta itemProp="priceCurrency" content="AUD" />
-                                  </div>
-                                </div>
-
-                                {item.description && (
-                                  <p
-                                    className="text-[#5F4B3C] font-sans text-sm sm:text-[15px] leading-relaxed mt-1.5 pr-2"
-                                    itemProp="description"
-                                  >
-                                    {item.description}
-                                  </p>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="h-1 bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"></div>
-                        </div>
-                      </article>
-                    )
-                  )}
-                </section>
-              )}
-
-              {/* Tab 2: Beverages & Bar Section */}
-              {activeTab === 2 && (
-                <section
-                  id="tabpanel-2"
                   role="tabpanel"
                   aria-labelledby="beverages-tab"
                   itemScope

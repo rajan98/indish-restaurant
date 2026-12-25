@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [2026-12-25]
+
+### Changed
+- **Operating Hours — Permanently Closed Weekend Lunch:**
+  - Updated platform operating hours per client request to permanently close Saturday & Sunday lunch while keeping evening hours unchanged: **Tuesday – Sunday: 5:00 PM – 10:00 PM** | **Monday: CLOSED**.
+  - Updated `APP_CONSTANTS.opening` to `"Tue-Sun 5-10pm | Mon Closed"` and removed `lunch_hours` (`src/constants/app_constants.js`).
+  - Updated homepage Daily Offer hours (`src/constants/descriptions/home/dailyOffer.js`) to show `"Tuesday – Sunday: 5:00 PM – 10:00 PM"` and `"Monday: CLOSED"`.
+  - Updated schema.org structured data on Homepage (`src/pages/index.js`) to only include `Tu-Su 17:00-22:00` and removed the `WeekendLunchSpecials` section from the landing page.
+  - Removed the `Weekend Lunch` tab and unused `LUNCH_MENU` import from `/menu` (`src/pages/menu/index.js`), renumbering `Beverages & Bar` to tab index `1`. Kept `LUNCH_MENU` exported in `src/constants/menu.js` for schema consistency.
+  - Updated [`AGENTS.md`](file:///e:/HypervisionV2/indish-restaurant/AGENTS.md) trading hours documentation.
+
 ## [2026-10-31]
 
 ### Added
